@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarCostly | True Monthly Car Expenses</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CarCostly</h1>
+            <p>Discover the true monthly cost of your drive.</p>
+            <select id="region-select">
+                <option value="EU">European Union (€)</option>
+                <option value="USA">United States ($)</option>
+                <option value="CA">Canada (CA$)</option>
+            </select>
+        </header>
+
+        <main>
+            <section class="inputs">
+                <div class="card">
+                    <h3>Regular Expenses</h3>
+                    <label>Monthly Fuel/Energy</label>
+                    <input type="number" id="fuel-input" placeholder="0">
+                    
+                    <label>Annual Insurance</label>
+                    <input type="number" id="insurance-input" placeholder="0">
+                    
+                    <label id="tax-label">Annual Road Tax</label>
+                    <input type="number" id="tax-input" placeholder="0">
+                </div>
+
+                <div class="card">
+                    <h3>Maintenance Schedule</h3>
+                    <div id="maintenance-list"></div>
+                    <button id="add-maint-btn">+ Add Major Expense</button>
+                    <p class="hint">Use this for tires, batteries, or big services every 2-3 years.</p>
+                </div>
+            </section>
+
+            <section class="results" id="capture-area">
+                <div class="card result-card">
+                    <h2>Monthly Total: <span id="total-display">0.00</span> <span class="currency-unit">€</span></h2>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+                <button id="download-btn">Download Report as PNG</button>
+                <button id="clear-btn" class="secondary">Clear All Data</button>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
